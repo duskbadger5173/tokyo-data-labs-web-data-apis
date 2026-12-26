@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CleanMD</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-32.png" alt="" width="32" height="32">
+    <div>
+      <h1>CleanMD</h1>
+      <p>Web page to clean Markdown, in one click.</p>
+    </div>
+    <span id="planBadge" class="badge">Free</span>
+  </header>
+
+  <button id="convertBtn" class="primary">Convert this page to Markdown</button>
+  <p id="usage" class="muted"></p>
+  <p id="status" role="status"></p>
+
+  <textarea id="output" rows="10" readonly placeholder="Your Markdown will appear here."></textarea>
+  <div class="row">
+    <button id="copyBtn" disabled>Copy Markdown</button>
+    <button id="downloadBtn" disabled>Download .md</button>
+  </div>
+
+  <section id="proSection">
+    <h2>CleanMD Pro — unlimited</h2>
+    <p class="muted">Free includes 15 conversions per day. Pro removes the limit forever with a one-time $12 license (no subscription).</p>
+    <div class="row">
+      <input id="licenseInput" type="text" placeholder="Paste your Gumroad license key" autocomplete="off" spellcheck="false">
+      <button id="activateBtn">Activate</button>
+    </div>
+    <p><a id="buyLink" href="https://bailongya.gumroad.com/l/cleanmd-pro" target="_blank" rel="noopener">Get CleanMD Pro on Gumroad — $12 one-time</a></p>
+  </section>
+
+  <footer class="muted">Conversion happens locally in your browser. Page content is never uploaded.</footer>
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
