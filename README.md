@@ -1,5 +1,7 @@
 # Tokyo Data Labs — Web Data APIs
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-duskbadger5173-tokyo-data-labs-web-data-apis-ee8948e0/badge.svg)](https://www.tensorblock.co/mcp/servers/github-duskbadger5173-tokyo-data-labs-web-data-apis-ee8948e0)
+
 
 ## 🚀 n8n Templates (import-ready JSON)
 
