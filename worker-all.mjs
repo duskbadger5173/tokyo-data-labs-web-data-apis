@@ -3,6 +3,7 @@
 //   GET  /health
 //   POST /r1/normalize /r2/parse /r3/landed-cost /r4/extract /r5/domain
 //   POST /r6/email-domain /r7/metadata /r8/fx /r9/pdf /r10/audit
+//   POST /mcp  MCP Streamable HTTP (JSON-RPC 2.0, no RapidAPI secret gate)
 // Workers adaptations: R6 DNS-over-HTTPS (cloudflare-dns.com), R9
 // DecompressionStream('deflate') for FlateDecode, R10 HTTPS fetch +
 // crt.sh certificate-transparency lookup instead of node:tls (certificate
@@ -774,6 +775,72 @@ async function r10(input = {}) {
 }
 
 
+// ---- MCP Streamable HTTP endpoint (POST /mcp, JSON-RPC 2.0) ----
+const MCP_TOOLS = [
+  { name: 'japan_business_data_normalizer', fn: r1, description: 'Normalize Japanese business data: full-width to half-width text, Japanese era dates to ISO, JPY amounts, area, walk minutes, postal codes, business-day addition.',
+    inputSchema: { type: 'object', properties: { text: {type:'string'}, eraDate: {type:'string', description:'e.g. 令和7年1月15日'}, amount: {type:'string'}, area: {type:'string'}, walk: {type:'string'}, postalCode: {type:'string'}, date: {type:'string'}, businessDaysAdd: {type:'integer'} } } },
+  { name: 'invoice_receipt_parser', fn: r2, description: 'Parse Japanese invoice/receipt text into structured fields and totals.',
+    inputSchema: { type: 'object', properties: { text: {type:'string'} }, required: ['text'] } },
+  { name: 'landed_cost_profit_calculator', fn: r3, description: 'Calculate landed cost and profit including shipping, duty and VAT by destination/platform.',
+    inputSchema: { type: 'object', properties: { salePrice:{type:'number'}, cost:{type:'number'}, shipping:{type:'number'}, destination:{type:'string'}, platform:{type:'string'}, dutyRate:{type:'number'}, vatRate:{type:'number'}, currency:{type:'string'} }, required: ['salePrice','cost'] } },
+  { name: 'web_to_markdown_extractor', fn: r4, description: 'Fetch a public web page (or accept HTML) and extract clean Markdown for RAG.',
+    inputSchema: { type: 'object', properties: { url:{type:'string'}, html:{type:'string'} } } },
+  { name: 'b2b_domain_tech_stack', fn: r5, description: 'Detect the tech stack of a business domain from its public homepage.',
+    inputSchema: { type: 'object', properties: { domain:{type:'string'}, html:{type:'string'} }, required: ['domain'] } },
+  { name: 'email_domain_validator', fn: r6, description: 'Validate an email/domain: syntax, MX, SPF, DMARC via DNS-over-HTTPS, disposable-domain check. Domain-level only, no mailbox enumeration.',
+    inputSchema: { type: 'object', properties: { email:{type:'string'}, domain:{type:'string'} } } },
+  { name: 'url_metadata_extractor', fn: r7, description: 'Extract metadata (title, description, OpenGraph, canonical, etc.) from a public URL or HTML.',
+    inputSchema: { type: 'object', properties: { url:{type:'string'}, html:{type:'string'} } } },
+  { name: 'fx_rates', fn: r8, description: 'Currency conversion with real exchange rates (latest or historical date).',
+    inputSchema: { type: 'object', properties: { from:{type:'string'}, to:{type:'string'}, amount:{type:'number'}, date:{type:'string'} }, required: ['from','to'] } },
+  { name: 'pdf_text_extractor', fn: r9, description: 'Extract text from a PDF given by public URL or base64.',
+    inputSchema: { type: 'object', properties: { url:{type:'string'}, pdfBase64:{type:'string'} } } },
+  { name: 'website_audit', fn: r10, description: 'Audit a public website: HTTPS, security headers, cookies, trackers, dead links, score and grade.',
+    inputSchema: { type: 'object', properties: { url:{type:'string'}, html:{type:'string'}, checkLinks:{type:'boolean'} } } },
+];
+async function handleMcp(req) {
+  if (req.method === 'GET')
+    return json(405, { error: 'MCP Streamable HTTP: use POST /mcp with JSON-RPC 2.0; server-initiated SSE stream not offered' });
+  if (req.method !== 'POST') return json(405, { error: 'method not allowed' });
+  let msg;
+  try { const t = await req.text(); if (t.length > 8_000_000) return json(413, { error: 'body too large' }); msg = JSON.parse(t); }
+  catch { return json(200, { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }); }
+  const msgs = Array.isArray(msg) ? msg : [msg];
+  const out = [];
+  for (const m of msgs) {
+    const id = m && 'id' in m ? m.id : null;
+    const isNotification = !m || !('id' in m);
+    const reply = result => { if (!isNotification) out.push({ jsonrpc: '2.0', id, result }); };
+    const fail = (code, message) => { if (!isNotification) out.push({ jsonrpc: '2.0', id, error: { code, message } }); };
+    try {
+      switch (m && m.method) {
+        case 'initialize':
+          reply({ protocolVersion: '2025-03-26', capabilities: { tools: {} },
+            serverInfo: { name: 'tokyo-data-labs-api', version: '1.0.0' } }); break;
+        case 'notifications/initialized': case 'notifications/cancelled': break;
+        case 'ping': reply({}); break;
+        case 'tools/list':
+          reply({ tools: MCP_TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })) }); break;
+        case 'tools/call': {
+          const tool = MCP_TOOLS.find(t => t.name === (m.params && m.params.name));
+          if (!tool) { fail(-32602, 'unknown tool: ' + (m.params && m.params.name)); break; }
+          try {
+            const result = await tool.fn((m.params && m.params.arguments) || {});
+            reply({ content: [{ type: 'text', text: JSON.stringify(result) }], isError: false });
+          } catch (e) {
+            reply({ content: [{ type: 'text', text: JSON.stringify({ error: e.message }) }], isError: true });
+          }
+          break;
+        }
+        default: fail(-32601, 'method not found: ' + (m && m.method));
+      }
+    } catch (e) { fail(-32603, e.message); }
+  }
+  if (!out.length) return new Response(null, { status: 202 });
+  return json(200, Array.isArray(msg) ? out : out[0]);
+}
+
+
 // ---- Worker entry ----
 const ROUTES = { '/r1/normalize': r1, '/r2/parse': r2, '/r3/landed-cost': r3, '/r4/extract': r4,
   '/r5/domain': r5, '/r6/email-domain': r6, '/r7/metadata': r7, '/r8/fx': r8, '/r9/pdf': r9, '/r10/audit': r10 };
@@ -781,7 +848,8 @@ const json = (code, obj) => new Response(JSON.stringify(obj), { status: code, he
 export default {
   async fetch(req, env = {}) {
     const path = new URL(req.url).pathname;
-    if (path === '/health') return json(200, { ok: true, apis: Object.keys(ROUTES) });
+    if (path === '/health') return json(200, { ok: true, apis: Object.keys(ROUTES), mcp: '/mcp' });
+    if (path === '/mcp') return handleMcp(req); // MCP endpoint bypasses RapidAPI secret gate
     const fn = ROUTES[path];
     if (!fn || req.method !== 'POST') return json(404, { error: 'POST one of ' + Object.keys(ROUTES).join(', ') });
     const secrets = String(env.RAPIDAPI_PROXY_SECRET || '').split(',').map(s => s.trim()).filter(Boolean);
