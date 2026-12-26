@@ -22,7 +22,7 @@ jobs:
           t /r2/parse OK '{"text":"合計 ¥16,500 税込"}'
           t /r2/parse EMPTY '{}'
           t /r2/parse WRONG "$W"
-          t /r3/landed-cost OK '{"price":100,"quantity":1,"shipping":10,"dutyRate":0.1,"taxRate":0.1,"sellingPrice":200}'
+          t /r3/landed-cost OK '{"cost":100,"salePrice":200,"quantity":1,"shipping":10,"dutyRate":0.1,"taxRate":0.1}'
           t /r3/landed-cost EMPTY '{}'
           t /r3/landed-cost WRONG "$W"
           t /r4/extract OK '{"url":"https://example.com"}'
@@ -40,7 +40,7 @@ jobs:
           t /r8/fx OK '{"from":"USD","to":"JPY","amount":100}'
           t /r8/fx EMPTY '{}'
           t /r8/fx WRONG "$W"
-          t /r9/pdf OK '{"url":"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"}'
+          t /r9/pdf OK '{"url":"https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf"}'
           t /r9/pdf EMPTY '{}'
           t /r9/pdf WRONG "$W"
           t /r10/audit OK '{"url":"https://example.com"}'
