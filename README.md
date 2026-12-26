@@ -29,6 +29,9 @@
 | Apify | EU/US Website Compliance & Security Scanner | https://apify.com/tokyo-data-labs/eu-us-website-compliance-security-scanner |
 | Gumroad rush | $99 urgent delivery | https://bailongya.gumroad.com/l/losnqb |
 | Gumroad rush | $199 urgent delivery | https://bailongya.gumroad.com/l/fgpbnu |
+| Gumroad | CleanMD Pro $12 | https://bailongya.gumroad.com/l/cleanmd-pro |
+| Gumroad | Obsidian CleanMD Clipper Pro $19 | https://bailongya.gumroad.com/l/cleanmd-clipper-obsidian |
+| 计算器 | Zapier to n8n Calculator | https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/zapier-to-n8n-calculator/ |
 | Email | Contact | bailongya080@gmail.com |
 
 
@@ -113,4 +116,5 @@ Please respect each source site's terms and applicable law when using the data.
 ## Tutorials
 
 - [Turn Any Web Page into Clean Markdown for RAG — and Monitor Ecommerce Prices with Python](tutorials/01-rag-web-to-markdown-and-ecommerce-price-monitoring.md)
-- [B2B Lead Enrichment: Detect a Company's Tech Stack and Contacts — then Parse Invoices to JSON with Python](tutorials/02-b2b-tech-stack-contacts-and-invoice-to-json.md)
+- [B2B Lead Enrichment: Detect a Company's Tech Stack and Contacts — then Parse Invoices to JSON with Python](tutorials/02-b2b-tech-stack-contacts-and-invoice-to-json.md
+  
