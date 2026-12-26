@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.duskbadger5173/tokyo-data-labs",
+  "title": "Tokyo Data Labs Web Data APIs",
+  "description": "Japan & Shopify web data: Markdown, prices, domains, jobs, real estate and more.",
+  "repository": {
+    "url": "https://github.com/duskbadger5173/tokyo-data-labs-web-data-apis",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/duskbadger5173/tokyo-data-labs-web-data-apis",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tokyo-data-labs-api.bailongya080.workers.dev/mcp"
+    }
+  ]
+}
