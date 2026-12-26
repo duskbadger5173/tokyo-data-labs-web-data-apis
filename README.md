@@ -1,5 +1,6 @@
 # Tokyo Data Labs — Web Data APIs
 
+**BOOTH:** [n8n Workflow Pack](https://tokyo-data-labs.booth.pm/items/9525679) · [Price & Restock Monitor](https://tokyo-data-labs.booth.pm/items/9525721) · [Obsidian AI Clipper](https://tokyo-data-labs.booth.pm/items/9525740)
 
 ## 🚀 n8n Templates (import-ready JSON)
 
@@ -131,5 +132,6 @@ Please respect each source site's terms and applicable law when using the data.
 - [Resend vs SendGrid Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/resend-vs-sendgrid-pricing-calculator/)
 - [Airtable vs Notion Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/airtable-vs-notion-pricing-calculator/)
 - [Notion Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/notion-pricing-calculator/)
+
 - [Airtable Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/airtable-pricing-calculator/)
 - [Resend Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/resend-pricing-calculator/)
