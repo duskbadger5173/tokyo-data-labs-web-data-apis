@@ -9,7 +9,7 @@
 | **E-commerce Price Alert** | Hourly product-page check → email on price change | [02-ecommerce-price-change-alert.json](n8n-templates/02-ecommerce-price-change-alert.json) |
 | **B2B Domain → Sheets/CSV** | Domain intel → Google Sheets + CSV export | [03-b2b-domain-to-sheets-csv.json](n8n-templates/03-b2b-domain-to-sheets-csv.json) |
 
-**MCP endpoint:** `https://tokyo-data-labs-api.bailongya080.workers.dev/mcp` · **RapidAPI:** https://rapidapi.com/user/bailongya080 · **Apify:** https://apify.com/tokyo-data-labs · **Gumroad:** [$99 rush](https://bailongya.gumroad.com/l/losnqb) / [$199 rush](https://bailongya.gumroad.com/l/fgpbnu) · **Urgent custom scraper:** bailongya080@gmail.com
+**MCP endpoint:** `https://tokyo-data-labs-api.bailongya080.workers.dev/mcp` · **RapidAPI:** https://rapidapi.com/user/bailongya080 · **Apify:** https://apify.com/tokyo-data-labs · **Gumroad:** [$99 rush](https://bailongya.gumroad.com/l/losnqb) / [$199 rush](https://bailongya.gumroad.com/l/fgpbnu) / [$299 done-for-you n8n + custom data pipeline (72h)](https://bailongya.gumroad.com/l/gvrjvp) · **Urgent custom scraper:** bailongya080@gmail.com
 
 ## Quick links / 速查表
 
