@@ -5,8 +5,8 @@
  */
 const { Plugin, PluginSettingTab, Setting, Notice, requestUrl } = require('obsidian');
 
-// TODO(owner): after creating the $19 Gumroad product, confirm this permalink matches it.
 const GUMROAD_PRODUCT_PERMALINK = 'cleanmd-clipper-obsidian';
+const GUMROAD_PRODUCT_ID = 'IFCGVSZc3u1WRkMf12gayw==';
 const GUMROAD_PRODUCT_URL = 'https://bailongya.gumroad.com/l/' + GUMROAD_PRODUCT_PERMALINK;
 const GUMROAD_VERIFY_URL = 'https://api.gumroad.com/v2/licenses/verify';
 const SUPPORT_EMAIL = 'bailongya080@gmail.com';
@@ -31,7 +31,7 @@ function cleanMarkdown(md) {
 }
 async function verifyGumroadLicense(licenseKey) {
   const body = new URLSearchParams({
-    product_permalink: GUMROAD_PRODUCT_PERMALINK,
+    product_id: GUMROAD_PRODUCT_ID,
     license_key: licenseKey.trim(),
     increment_uses_count: 'false'
   }).toString();
