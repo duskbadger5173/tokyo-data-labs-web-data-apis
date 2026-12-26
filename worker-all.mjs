@@ -33,14 +33,21 @@ async function fetchText(url, ms = 20000) {
     return { status: r.status, headers: Object.fromEntries(r.headers), text, finalUrl: r.url };
   } finally { clearTimeout(t); }
 }
-async function fetchBuffer(url, ms = 15000, cap = 5_000_000) {
-  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms);
-  try {
-    const r = await fetch(url, { signal: ctl.signal, redirect: 'follow', headers: { 'user-agent': 'tokyo-data-labs/1.0 (+public-data-api)' } });
-    const buf = new Uint8Array(await r.arrayBuffer());
-    if (buf.length > cap) throw new Error(`file too large (>${cap} bytes)`);
-    return { status: r.status, headers: Object.fromEntries(r.headers), buffer: buf, finalUrl: r.url };
-  } finally { clearTimeout(t); }
+async function fetchBuffer(url, ms = 25000, cap = 5_000_000) {
+  let lastErr;
+  for (let attempt = 0; attempt < 2; attempt++) { // retry once: some hosts (e.g. w3.org) intermittently fail CF subrequests
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms);
+    try {
+      const r = await fetch(url, { signal: ctl.signal, redirect: 'follow', headers: {
+        'user-agent': 'Mozilla/5.0 (compatible; tokyo-data-labs/1.0; +public-data-api)',
+        'accept': 'application/pdf,*/*;q=0.8' } });
+      const buf = new Uint8Array(await r.arrayBuffer());
+      if (buf.length > cap) throw new Error(`file too large (>${cap} bytes)`);
+      return { status: r.status, headers: Object.fromEntries(r.headers), buffer: buf, finalUrl: r.url };
+    } catch (e) { lastErr = e; if (/too large/.test(e.message)) throw e; }
+    finally { clearTimeout(t); }
+  }
+  throw new Error(`upstream fetch failed after retry: ${lastErr && lastErr.message}`);
 }
 const stripTags = html => html
   .replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ')
