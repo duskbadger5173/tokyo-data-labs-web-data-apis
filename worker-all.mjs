@@ -791,6 +791,6 @@ export default {
     try { const t = await req.text(); if (t.length > 8_000_000) return json(413, { error: 'body too large' }); body = t ? JSON.parse(t) : {}; }
     catch { return json(400, { error: 'invalid JSON body' }); }
     try { return json(200, await fn(body)); }
-    catch (e) { return json(/required|must be|provide|blocked|only|not a PDF|too large/.test(e.message) ? 400 : 502, { error: e.message }); }
+    catch (e) { return json(/required|must be|provide|blocked|only|not a PDF|too large|Invalid URL/.test(e.message) ? 400 : 502, { error: e.message }); }
   }
 };
