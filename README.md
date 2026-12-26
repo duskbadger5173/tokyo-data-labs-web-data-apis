@@ -118,3 +118,18 @@ Please respect each source site's terms and applicable law when using the data.
 - [Turn Any Web Page into Clean Markdown for RAG — and Monitor Ecommerce Prices with Python](tutorials/01-rag-web-to-markdown-and-ecommerce-price-monitoring.md)
 - [B2B Lead Enrichment: Detect a Company's Tech Stack and Contacts — then Parse Invoices to JSON with Python](tutorials/02-b2b-tech-stack-contacts-and-invoice-to-json.md
   )
+
+
+## Free pricing calculators
+
+- [Zapier to n8n Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/zapier-to-n8n-calculator/)
+- [Make vs n8n Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/make-vs-n8n-pricing-calculator/)
+- [Make vs Zapier Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/make-vs-zapier-pricing-calculator/)
+- [Railway vs Vercel Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/railway-vs-vercel-pricing-calculator/)
+- [Supabase vs Railway Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/supabase-vs-railway-pricing-calculator/)
+- [Vercel vs Netlify Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/vercel-vs-netlify-pricing-calculator/)
+- [Resend vs SendGrid Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/resend-vs-sendgrid-pricing-calculator/)
+- [Airtable vs Notion Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/airtable-vs-notion-pricing-calculator/)
+- [Notion Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/notion-pricing-calculator/)
+- [Airtable Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/airtable-pricing-calculator/)
+- [Resend Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/resend-pricing-calculator/)
