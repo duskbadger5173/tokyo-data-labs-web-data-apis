@@ -1,0 +1,10 @@
+{
+  "id": "cleanmd-clipper",
+  "name": "CleanMD Clipper",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Clean clipped Markdown in Obsidian: strip tracking parameters, HTML comments and excess blank lines. Pro batch cleaning unlocks with a Gumroad license key.",
+  "author": "Tokyo Data Labs",
+  "authorUrl": "https://github.com/duskbadger5173/tokyo-data-labs-web-data-apis",
+  "isDesktopOnly": false
+}
