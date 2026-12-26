@@ -1,0 +1,48 @@
+name: test-worker
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/test-worker.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test endpoints
+        shell: bash
+        run: |
+          B=https://tokyo-data-labs-api.bailongya080.workers.dev
+          echo "=== GET /health"
+          curl -s -w "\nSTATUS:%{http_code}\n" "$B/health" | head -c 800; echo
+          t(){ echo "=== $1 $2"; curl -s -w "\nSTATUS:%{http_code}\n" -X POST "$B$1" -H 'Content-Type: application/json' -d "$3" | head -c 700; echo; }
+          W='{"bad":12345,"url":"not a url","domain":"!!","email":"not-email","from":"XXX","to":"YYY","amount":"abc","price":"abc","text":123}'
+          t /r1/normalize OK '{"date":"令和7年1月15日","amount":"¥16,500","postalCode":"100-0001"}'
+          t /r1/normalize EMPTY '{}'
+          t /r1/normalize WRONG "$W"
+          t /r2/parse OK '{"text":"合計 ¥16,500 税込"}'
+          t /r2/parse EMPTY '{}'
+          t /r2/parse WRONG "$W"
+          t /r3/landed-cost OK '{"price":100,"quantity":1,"shipping":10,"dutyRate":0.1,"taxRate":0.1,"sellingPrice":200}'
+          t /r3/landed-cost EMPTY '{}'
+          t /r3/landed-cost WRONG "$W"
+          t /r4/extract OK '{"url":"https://example.com"}'
+          t /r4/extract EMPTY '{}'
+          t /r4/extract WRONG "$W"
+          t /r5/domain OK '{"domain":"example.com"}'
+          t /r5/domain EMPTY '{}'
+          t /r5/domain WRONG "$W"
+          t /r6/email-domain OK '{"email":"test@gmail.com"}'
+          t /r6/email-domain EMPTY '{}'
+          t /r6/email-domain WRONG "$W"
+          t /r7/metadata OK '{"url":"https://example.com"}'
+          t /r7/metadata EMPTY '{}'
+          t /r7/metadata WRONG "$W"
+          t /r8/fx OK '{"from":"USD","to":"JPY","amount":100}'
+          t /r8/fx EMPTY '{}'
+          t /r8/fx WRONG "$W"
+          t /r9/pdf OK '{"url":"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"}'
+          t /r9/pdf EMPTY '{}'
+          t /r9/pdf WRONG "$W"
+          t /r10/audit OK '{"url":"https://example.com"}'
+          t /r10/audit EMPTY '{}'
+          t /r10/audit WRONG "$W"
