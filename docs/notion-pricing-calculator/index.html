@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notion Pricing Calculator — Team Cost (2026) — Tokyo Data Labs</title>
+<meta name="description" content="Free Notion Pricing Calculator — Team Cost: enter your usage and compare real monthly/yearly cost, cheapest plan and savings. Prices checked Dec 2026.">
+<link rel="canonical" href="https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/notion-pricing-calculator/"><meta property="og:title" content="Notion Pricing Calculator — Team Cost"><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Notion Pricing Calculator — Team Cost","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0"}}</script>
+<style>body{font-family:system-ui;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55}input{font-size:1.1rem;padding:.4rem;width:12rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:.4rem;text-align:left}.best{background:#e6ffe6;font-weight:bold}</style></head><body>
+<h1>Notion Pricing Calculator — Team Cost</h1><p>Enter your team seats. Runs 100% in your browser — no data sent anywhere. List prices checked Dec 2026; verify vendor pricing before deciding.</p>
+<label>team seats: <input id="u" type="number" value="10" min="0"></label>
+<h2>Result</h2><div id="r"></div><p>Annual billing saves about 17% vs monthly on Notion Plus ($10 vs $12 per seat).</p>
+<h2>Want this done for you?</h2><p>Custom data pipeline / migration delivered in 48–72h: <a href="https://bailongya.gumroad.com/l/gvrjvp">$299 done-for-you</a> · <a href="https://bailongya.gumroad.com/l/fgpbnu">$199 rush</a> · <a href="https://bailongya.gumroad.com/l/losnqb">$99 starter</a>. Email <a href="mailto:bailongya080@gmail.com">bailongya080@gmail.com</a></p>
+<h2>More calculators</h2><ul><li><a href="../make-vs-n8n-pricing-calculator/">Make vs n8n Pricing Calculator</a></li>
+<li><a href="../make-vs-zapier-pricing-calculator/">Make vs Zapier Pricing Calculator</a></li>
+<li><a href="../railway-vs-vercel-pricing-calculator/">Railway vs Vercel Pricing Calculator</a></li>
+<li><a href="../supabase-vs-railway-pricing-calculator/">Supabase vs Railway Pricing Calculator</a></li>
+<li><a href="../vercel-vs-netlify-pricing-calculator/">Vercel vs Netlify Pricing Calculator</a></li>
+<li><a href="../resend-vs-sendgrid-pricing-calculator/">Resend vs SendGrid Pricing Calculator</a></li>
+<li><a href="../airtable-vs-notion-pricing-calculator/">Airtable vs Notion Pricing Calculator</a></li>
+<li><a href="../notion-pricing-calculator/">Notion Pricing Calculator — Team Cost</a></li>
+<li><a href="../airtable-pricing-calculator/">Airtable Pricing Calculator — Team Cost</a></li>
+<li><a href="../resend-pricing-calculator/">Resend Pricing Calculator — Email Cost</a></li><li><a href="../zapier-to-n8n-calculator/">Zapier to n8n Cost Calculator</a></li></ul>
+<script>
+// Affiliate links: fill after approval (empty = plain vendor name, no link)
+const AFFILIATE_LINKS={n8n:"",make:"",railway:"",supabase:"",vercel:"",resend:"",airtable:"",notion:"",zapier:"",netlify:"",sendgrid:""};
+const A=[["Notion Free", 0, 1], ["Notion Plus (per seat, annual)", 10, 1], ["Notion Plus (per seat, monthly)", 12, 1], ["Notion Business (per seat, annual)", 20, 1]],B=[["Airtable Team (per seat, annual)", 20, 1], ["Airtable Business (per seat)", 45, 1]];
+function cost(plans,u){let best=null;for(const[n,p,inc]of plans){const perSeat=inc===1&&/seat|project|services/.test("team seats");const c=perSeat?p*u:(u<=inc?p:p*Math.ceil(u/inc));if(!best||c<best[1])best=[n,c];}return best;}
+function calc(){const u=Math.max(0,+document.getElementById('u').value||0);const a=cost(A,u),b=cost(B,u);const cheap=a[1]<=b[1]?a:b;
+document.getElementById('r').innerHTML=`<table><tr><th>Option</th><th>Cheapest fitting plan</th><th>Monthly</th><th>Yearly</th></tr>
+<tr class="${cheap===a?'best':''}"><td>A</td><td>${a[0]}</td><td>$${a[1].toFixed(2)}</td><td>$${(a[1]*12).toFixed(2)}</td></tr>
+<tr class="${cheap===b?'best':''}"><td>B</td><td>${b[0]}</td><td>$${b[1].toFixed(2)}</td><td>$${(b[1]*12).toFixed(2)}</td></tr></table>
+<p>Cheapest: <b>${cheap[0]}</b> — saves <b>$${Math.abs(a[1]-b[1]).toFixed(2)}/mo</b> ($${(Math.abs(a[1]-b[1])*12).toFixed(2)}/yr) at this usage. Estimate only; usage overages not included.</p>`;}
+document.getElementById('u').addEventListener('input',calc);calc();
+</script></body></html>
