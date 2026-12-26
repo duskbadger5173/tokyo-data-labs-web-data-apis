@@ -1,5 +1,28 @@
 # Tokyo Data Labs — Web Data APIs
 
+## Quick links / 速查表
+
+| Platform | Product | Link |
+|---|---|---|
+| RapidAPI R1 | Japan Business & Data Normalizer API | https://rapidapi.com/%E7%83%9F%E7%81%B0%E7%BC%B8%E4%B8%8D%E5%90%88%E6%A0%BC/api/japan-business-data-normalizer-api |
+| RapidAPI R2 | Invoice & Receipt Structured JSON Parser API | https://rapidapi.com/%E7%83%9F%E7%81%B0%E7%BC%B8%E4%B8%8D%E5%90%88%E6%A0%BC/api/invoice-receipt-structured-json-parser-api |
+| RapidAPI R3 | Cross-Border E-Commerce Landed Cost & Profit API | https://rapidapi.com/%E7%83%9F%E7%81%B0%E7%BC%B8%E4%B8%8D%E5%90%88%E6%A0%BC/api/cross-border-e-commerce-landed-cost-profit-api |
+| RapidAPI R4 | Clean Web-to-Markdown RAG Extractor API | https://rapidapi.com/%E7%83%9F%E7%81%B0%E7%BC%B8%E4%B8%8D%E5%90%88%E6%A0%BC/api/clean-web-to-markdown-rag-extractor-api |
+| RapidAPI R5 | B2B Domain Tech Stack & Public Contacts API | https://rapidapi.com/%E7%83%9F%E7%81%B0%E7%BC%B8%E4%B8%8D%E5%90%88%E6%A0%BC/api/b2b-domain-tech-stack-public-contacts-api |
+| RapidAPI R6-R10 bundle | Tokyo Data Labs Utilities API (Email/Web/FX/PDF/Site Audit) | https://rapidapi.com/%E7%83%9F%E7%81%B0%E7%BC%B8%E4%B8%8D%E5%90%88%E6%A0%BC/api/tokyo-data-labs-utilities-api |
+| Apify | SaaSHub Software Alternatives Scraper | https://apify.com/tokyo-data-labs/saashub-software-alternatives-scraper |
+| Apify | B2B Website Tech Stack & Contact Scanner | https://apify.com/tokyo-data-labs/b2b-website-tech-stack-contact-scanner |
+| Apify | Ecommerce Price Change Diff Monitor | https://apify.com/tokyo-data-labs/ecommerce-price-change-diff-monitor |
+| Apify | Website SEO & Broken Links Audit API | https://apify.com/tokyo-data-labs/website-seo-broken-links-audit-api |
+| Apify | AI Clean Markdown Web Extractor | https://apify.com/tokyo-data-labs/ai-clean-markdown-web-extractor |
+| Apify | EU/US Website Compliance & Security Scanner | https://apify.com/tokyo-data-labs/eu-us-website-compliance-security-scanner |
+| Gumroad rush | $99 urgent delivery | https://bailongya.gumroad.com/l/losnqb |
+| Gumroad rush | $199 urgent delivery | https://bailongya.gumroad.com/l/fgpbnu |
+| Email | Contact | bailongya080@gmail.com |
+
+
+
+
 Japan & Shopify web data APIs on [Apify](https://apify.com/tokyo-data-labs). **$0.005 / item**, MCP & n8n ready. Clean structured JSON for AI agents, lead generation, market research and automation — no scrapers to maintain.
 
 | API | What you get | Price | Try |
