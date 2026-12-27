@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>n8n & AI Automation Remote Jobs — Tokyo Data Labs</title>
+<meta name="description" content="Curated remote jobs for n8n, AI Agent and web scraping engineers. Updated daily. Post a featured job for $199 / 30 days.">
+<meta property="og:title" content="n8n & AI Automation Remote Jobs"><meta property="og:description" content="Remote n8n / AI Agent / scraping roles, curated daily.">
+<style>body{font-family:system-ui;max-width:860px;margin:auto;padding:24px;line-height:1.5}header{text-align:center}.cta{background:#111;color:#fff;padding:16px;border-radius:12px;text-align:center}.cta a{color:#ffd166;font-weight:700}.job{border:1px solid #ddd;border-radius:10px;padding:14px;margin:10px 0}input,button{padding:10px}small{color:#666}</style></head>
+<body><header><h1>n8n & AI Automation Remote Jobs</h1><p>Only n8n / AI Agent / Web Scraping remote engineers. Updated daily.</p></header>
+<div class="cta"><h2>Hiring? Featured listing $199 / 30 days</h2><p>Pinned at top + included in the weekly email.</p><a href="mailto:bailongya080@gmail.com?subject=Featured%20job%20listing%20%24199">Post a featured job — $199</a></div>
+<h2>Latest roles</h2><div id="jobs">
+<div class="job"><a href="https://builtin.com/job/senior-ai-automation-engineer-n8n-make-python-javascript/11829685">Senior AI Automation Engineer (n8n, Make, Python/JavaScript) — Bamboo Works</a><br><small>Remote · $1,800–$2,400/mo · Full-time contractor</small></div>
+</div><p><small>Live feed loads from public job APIs below; seed listing above verified 2026-12-26.</small></p>
+<h2>Weekly AI automation jobs & tools</h2>
+<form action="https://formsubmit.co/bailongya080@gmail.com" method="POST"><input type="email" name="email" required placeholder="you@company.com"><input type="hidden" name="_subject" value="Job board subscriber"><button>Subscribe free</button></form>
+<p><a href="https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/zapier-to-n8n-pricing-calculator/">Free Zapier → n8n cost calculator</a> · <a href="https://github.com/duskbadger5173/tokyo-data-labs-web-data-apis">Tokyo Data Labs tools</a></p>
+<script>
+const kw=/n8n|automation|ai agent|scraping|zapier|make\.com/i;
+fetch('https://www.arbeitnow.com/api/job-board-api').then(r=>r.json()).then(d=>{
+ const jobs=(d.data||[]).filter(j=>kw.test(j.title+' '+(j.tags||[]).join(' '))).slice(0,20);
+ document.getElementById('jobs').innerHTML+=jobs.map(j=>`<div class="job"><a href="${j.url}">${j.title} — ${j.company_name}</a><br><small>${j.location||'Remote'} · ${j.remote?'Remote':''}</small></div>`).join('');
+}).catch(()=>{});
+</script></body></html>
