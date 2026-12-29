@@ -135,3 +135,10 @@ Please respect each source site's terms and applicable law when using the data.
 
 - [Airtable Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/airtable-pricing-calculator/)
 - [Resend Pricing Calculator](https://duskbadger5173.github.io/tokyo-data-labs-web-data-apis/resend-pricing-calculator/)
+
+## Free lite templates
+
+Free lite templates (budget / invoice / resume): https://bailongya.gumroad.com
+
+Apify store: https://apify.com/tokyo-data-labs
+
